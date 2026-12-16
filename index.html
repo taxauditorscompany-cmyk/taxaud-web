@@ -44,6 +44,19 @@ input,select,textarea,button{font-family:inherit}
 @media (max-width:480px){[data-hdr-cta]{display:none!important}}
 [data-marquee]:has(button:hover),[data-marquee]:focus-within{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){[data-marquee]{animation:none!important;flex-wrap:wrap;width:auto!important}[data-marquee-dup]{display:none!important}}
+[data-snow],[data-snow]::after{position:absolute;inset:0;pointer-events:none;background-repeat:repeat;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+[data-snow]{background-image:radial-gradient(circle 1.5px at 30px 40px,rgba(255,255,255,.8) 90%,transparent),radial-gradient(circle 1px at 110px 95px,rgba(255,255,255,.6) 90%,transparent),radial-gradient(circle 1.5px at 175px 160px,rgba(143,198,242,.75) 90%,transparent),radial-gradient(circle 1px at 70px 185px,rgba(255,255,255,.5) 90%,transparent);background-size:220px 220px;animation:taxaud-snow 20s linear infinite}
+[data-snow]::after{content:"";background-image:radial-gradient(circle 2.5px at 60px 80px,rgba(255,255,255,.55) 80%,transparent),radial-gradient(circle 2px at 250px 210px,rgba(143,198,242,.5) 80%,transparent),radial-gradient(circle 3px at 170px 300px,rgba(255,255,255,.4) 80%,transparent);background-size:340px 340px;filter:blur(.6px);animation:taxaud-snow2 13s linear infinite}
+@keyframes taxaud-snow{to{background-position:40px 220px}}
+@keyframes taxaud-snow2{to{background-position:-60px 340px}}
+@media (prefers-reduced-motion:reduce){[data-snow],[data-snow]::after{animation:none}}
+[data-twinkle]{animation:taxaud-twinkle 2.4s ease-in-out infinite}
+@keyframes taxaud-twinkle{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){[data-twinkle]{animation:none}}
+[data-meteor]{position:absolute;top:-6px;left:50%;width:80px;height:2px;margin-left:-40px;border-radius:2px;background:linear-gradient(90deg,rgba(143,198,242,0),rgba(255,255,255,.95));opacity:0;pointer-events:none;animation:taxaud-meteor 6s cubic-bezier(0.23,1,0.32,1) 1.5s infinite}
+[data-meteor]::after{content:"";position:absolute;right:-2px;top:-2px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(143,198,242,.8)}
+@keyframes taxaud-meteor{0%{opacity:0;transform:translate(-150px,-14px) rotate(14deg)}4%{opacity:1}22%{opacity:0;transform:translate(150px,24px) rotate(14deg)}100%{opacity:0;transform:translate(150px,24px) rotate(14deg)}}
+@media (prefers-reduced-motion:reduce){[data-meteor]{display:none}}
 </style>
 <style>#contax-dlg::backdrop{background:rgba(4,9,20,.72);backdrop-filter:blur(6px)}#contax-dlg[open]{animation:cxIn .32s cubic-bezier(0.23,1,0.32,1)}#contax-dlg[open]::backdrop{animation:cxFade .25s ease}@keyframes cxIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}@keyframes cxFade{from{opacity:0}}@media (prefers-reduced-motion:reduce){#contax-dlg[open],#contax-dlg[open]::backdrop{animation:none}}</style>
 </helmet>
@@ -102,6 +115,7 @@ input,select,textarea,button{font-family:inherit}
 <main>
 <section id="inicio" data-screen-label="Inicio" data-glow-host="" style="display:{{ show.inicio }};position:relative;overflow:hidden;background:#0A1428;color:#EEF2F8">
   <div data-glow="" aria-hidden="true" style="position:absolute;left:0;top:0;width:760px;height:760px;margin:-380px 0 0 -380px;border-radius:50%;background:radial-gradient(closest-side,rgba(88,168,234,.20),rgba(88,168,234,.07) 45%,rgba(88,168,234,0));pointer-events:none;opacity:0;transition:opacity .5s ease;will-change:transform"></div>
+  <div data-snow="" aria-hidden="true"></div>
   <div style="position:relative;max-width:1320px;margin:0 auto;padding:clamp(56px,9vw,112px) clamp(16px,4vw,48px) clamp(48px,6vw,80px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(40px,6vw,96px);align-items:end">
     <div>
       <div data-hero="" style="display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);font-family:'Geist Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#EEF2F8"><span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:#58A8EA"></span>Firma de auditoría · Ecuador</div>
@@ -111,6 +125,27 @@ input,select,textarea,button{font-family:inherit}
         <a data-press="" href="#contacto" onClick="{{ ctaGeneral }}" style="display:inline-flex;align-items:center;white-space:nowrap;flex-shrink:0;gap:10px;padding:13px 20px;border-radius:8px;background:#FFFFFF;color:#0A1428;font-size:15px;font-weight:500;transition:background-color .15s ease,transform .12s ease" style-hover="background:#58A8EA;color:#07101F" style-active="transform:scale(.97)">Solicitar consulta <span aria-hidden="true">→</span></a>
         <a data-press="" href="#servicios" style="display:inline-flex;align-items:center;white-space:nowrap;flex-shrink:0;padding:13px 20px;border-radius:8px;border:1px solid rgba(255,255,255,.5);color:#FFFFFF;font-size:15px;font-weight:500;transition:border-color .15s ease,transform .12s ease" style-hover="border-color:#58A8EA;color:#FFFFFF" style-active="transform:scale(.97)">Ver servicios</a>
       </div>
+    </div>
+    <div>
+    <div data-hero="" aria-hidden="true" style="position:relative;display:flex;flex-direction:column;align-items:center;margin-bottom:18px">
+      <span data-meteor=""></span><span data-meteor="" style="top:12px;left:30%;animation-delay:2.7s;animation-duration:5s"></span><span data-meteor="" style="top:-22px;left:70%;animation-delay:3.6s;animation-duration:7s"></span><span data-meteor="" style="top:28px;left:45%;animation-delay:.6s;animation-duration:5.5s"></span><span data-meteor="" style="top:-12px;left:62%;animation-delay:4.4s;animation-duration:6.5s"></span>
+      <div style="position:relative;display:flex"><svg width="112" height="136" viewBox="0 0 112 136">
+        <polygon points="56,2 59,10 67,10 61,15 63,23 56,18 49,23 51,15 45,10 53,10" fill="#F2C94C"/>
+        <polygon points="56,18 84,54 28,54" fill="#24694F"/>
+        <polygon points="56,38 94,82 18,82" fill="#1F5D46"/>
+        <polygon points="56,62 106,114 6,114" fill="#1A513D"/>
+        <rect x="48" y="114" width="16" height="16" rx="2" fill="#5A3B2A"/>
+        <path d="M36 48 Q56 58 76 46 M26 76 Q56 90 86 72 M14 108 Q56 124 98 104" fill="none" stroke="rgba(143,198,242,.45)" stroke-width="1.2"/>
+        <circle data-twinkle="" cx="44" cy="52" r="2.6" fill="#FFFFFF"/>
+        <circle data-twinkle="" cx="66" cy="51" r="2.6" fill="#58A8EA" style="animation-delay:.8s"/>
+        <circle data-twinkle="" cx="36" cy="81" r="2.8" fill="#58A8EA" style="animation-delay:.4s"/>
+        <circle data-twinkle="" cx="56" cy="83" r="2.8" fill="#F2C94C" style="animation-delay:1.2s"/>
+        <circle data-twinkle="" cx="76" cy="79" r="2.8" fill="#FFFFFF" style="animation-delay:1.6s"/>
+        <circle data-twinkle="" cx="26" cy="111" r="3" fill="#FFFFFF" style="animation-delay:.6s"/>
+        <circle data-twinkle="" cx="46" cy="116" r="3" fill="#C8323C" style="animation-delay:1.4s"/>
+        <circle data-twinkle="" cx="66" cy="116" r="3" fill="#58A8EA" style="animation-delay:.2s"/>
+        <circle data-twinkle="" cx="86" cy="110" r="3" fill="#F2C94C" style="animation-delay:1s"/></svg><svg width="92" height="56" viewBox="0 0 92 56" style="position:absolute;left:100%;bottom:-31.5px;margin-left:-4px"><line x1="0" y1="52.5" x2="92" y2="52.5" stroke="rgba(143,198,242,.3)" stroke-width="1"/><polygon points="10,52 30,52 26,22 14,22" fill="#6B4FA0"/><circle cx="20" cy="15" r="6" fill="#E8B98F"/><polygon points="14,10 14,3 17,7 20,2 23,7 26,3 26,10" fill="#F2C94C"/><rect x="5" y="28" width="7" height="6" rx="1" fill="#F2C94C"/><polygon points="38,52 58,52 54,22 42,22" fill="#C8323C"/><circle cx="48" cy="15" r="6" fill="#8D5A3B"/><polygon points="42,10 42,3 45,7 48,2 51,7 54,3 54,10" fill="#F2C94C"/><rect x="33" y="28" width="7" height="6" rx="1" fill="#DCE3EE"/><polygon points="66,52 86,52 82,22 70,22" fill="#1F5FA8"/><circle cx="76" cy="15" r="6" fill="#C68B5E"/><polygon points="70,10 70,3 73,7 76,2 79,7 82,3 82,10" fill="#F2C94C"/><rect x="61" y="28" width="7" height="6" rx="1" fill="#8FC6F2"/></svg></div>
+<svg width="120" height="30" viewBox="40 42 120 30" style="margin-top:2px"><line x1="40" y1="68" x2="160" y2="68" stroke="rgba(143,198,242,.3)" stroke-width="1"/><line x1="86" y1="68" x2="112" y2="50" stroke="#6E4630" stroke-width="2.4" stroke-linecap="round"/><line x1="114" y1="68" x2="88" y2="50" stroke="#6E4630" stroke-width="2.4" stroke-linecap="round"/><polygon points="83,50 117,50 112,60 88,60" fill="#8A5A3C"/><path d="M84 50 L88 46 L92 49 L97 45 L103 49 L108 45 L112 49 L116 46 L117 50 Z" fill="#D9B25A"/><ellipse cx="101" cy="46" rx="10" ry="4.6" fill="#F4F6FA"/><circle cx="91" cy="44.5" r="6.5" fill="none" stroke="#F2C94C" stroke-width="1.3"/><circle cx="91" cy="44.5" r="3.8" fill="#E8B98F"/></svg>
     </div>
     <dl data-hero="" aria-label="TAXAUD en cifras" style="margin:0;font-size:14px;border-top:1px solid rgba(157,190,230,.22);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
       <div style="grid-column:1/-1;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.14em;color:#8E9CB8;padding:14px 0">EN CIFRAS</div>
@@ -131,6 +166,7 @@ input,select,textarea,button{font-family:inherit}
         <dt style="font-size:14px;color:#9AA8C2">Visitas al sitio</dt>
       </div>
     </dl>
+    </div>
   </div>
   <sc-if value="{{ showRouting }}" hint-placeholder-val="{{ true }}">
     <div style="position:relative;border-top:1px solid rgba(157,190,230,.12)">
