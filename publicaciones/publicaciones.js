@@ -11,7 +11,30 @@
 */
 window.TAXAUD_PUBS = [
   {
-    id: 'transporte-terrestre-facturacion-retenciones', tipo: 'documento', fecha: '2026-09-29', destacado: true,
+    id: 'iva-percibido-y-retenido-por-separado', tipo: 'documento', fecha: '2026-12-29', destacado: true,
+    titulo: 'El IVA que se retiene ahora se declara por separado: nueva resolución del SRI',
+    resumen: 'La Resolución NAC-DGERCGC26-00000049 ya está vigente: separa el IVA percibido del IVA retenido y extiende el pago conjunto al impuesto a la renta desde el 4 de enero de 2027.',
+    temas: ['SRI'],
+    archivo: { url: 'publicaciones/archivos/iva-percibido-y-retenido-NAC-DGERCGC26-00000049.pdf', peso: '200 KB', paginas: 2 },
+    cuerpo: [
+      'El SRI dictó el 28 de diciembre de 2026 la Resolución NAC-DGERCGC26-00000049, que cambia la forma de declarar el IVA de los agentes de retención y el pago del impuesto a la renta. Ya está publicada en el Registro Oficial y es de cumplimiento obligatorio.',
+      'Qué cambia en el IVA',
+      '• IVA que se cobra en las ventas: código 2011 (mensual) o 2021 (semestral).',
+      '• IVA que se retiene en las compras: código 2042 (mensual) o 2043 (semestral).',
+      '• Ambas obligaciones se declaran y pagan hasta la fecha de vencimiento.',
+      'Períodos anteriores pendientes',
+      '• Meses anteriores a diciembre de 2026: código 2011.',
+      '• Semestres anteriores al segundo semestre de 2026: código 2021.',
+      'Qué cambia en el impuesto a la renta',
+      'Desde el 4 de enero de 2027, las personas naturales y sociedades cuya declaración tenga un total a pagar de hasta un salario básico unificado (USD 500 en 2027) declaran y pagan al mismo tiempo. Si no se paga el total, la declaración se considera no presentada.',
+      'Exportadores de bienes',
+      'Termina la excepción que permitía a los exportadores y a sus proveedores directos registrados en el catastro del SRI declarar el IVA sin el pago conjunto.',
+      'Qué hacer: confirme si es agente de retención, revise las obligaciones de su RUC y prepare el pago de ambas obligaciones antes de su próxima declaración.',
+      'TAX AUDITORS COMPANY TAXAUD S.A.S. — Seguridad jurídica y eficiencia tributaria. Fuente: SRI, Resolución NAC-DGERCGC26-00000049.'
+    ]
+  },
+  {
+    id: 'transporte-terrestre-facturacion-retenciones', tipo: 'documento', fecha: '2026-09-29',
     titulo: 'Transporte terrestre comercial: lo que cambió con la reforma del SRI y cuándo se retiene',
     resumen: 'La Resolución NAC-DGERCGC26-00000028 reforma la 00000024: fija retenciones de 1% o 0% según quién paga y cómo factura el socio, y amplía los plazos hasta el 31 de diciembre de 2026.',
     temas: ['SRI'],
